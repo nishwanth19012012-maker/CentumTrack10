@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CentumTrack 10 — Class 10 CBSE Study Companion</title>
+  <meta name="description" content="CentumTrack 10 — Free minimalist syllabus tracker, Pomodoro focus timer, 3D flashcards, and CBSE 2027 board exam prep hub for Class 10 students." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="google-site-verification" content="Tl4NcrI5qXcxPhumb_9xoSr1Qp_K0UWYpuTbd6IF9YQ" />
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-subtle: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-hover: #1D4ED8;
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #111827;
+      --bg-surface-subtle: #1E293B;
+      --bg-glass: rgba(17, 24, 39, 0.82);
+      --border-subtle: rgba(248, 250, 252, 0.08);
+      --border-strong: rgba(248, 250, 252, 0.16);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #60A5FA;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-hover: #3B82F6;
+      --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-hover: 0 12px 32px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .sf-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.3s ease;
+    }
+    .sf-card-interactive:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .sf-glass {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sf-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+    .sf-btn:active { transform: scale(0.96); }
+    .sf-btn-primary { background-color: var(--accent); color: #FFFFFF; }
+    html[data-theme="dark"] .sf-btn-primary { color: #0B1120; }
+    .sf-btn-primary:hover { background-color: var(--accent-hover); }
+    .sf-btn-subtle { background-color: var(--bg-surface-subtle); color: var(--text-primary); border: 1px solid var(--border-subtle); }
+    .sf-btn-subtle:hover { border-color: var(--border-strong); }
+
+    .tab-panel { display: none; animation: tabFadeIn 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-panel.active { display: block; }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti */
+    .confetti-dot {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFly 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes confettiFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* 3D Flashcard */
+    .flashcard-scene { perspective: 1200px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Toast Notifications */
+    .sf-toast {
+      animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+    <!-- Sticky Header -->
+    <header class="sf-glass sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="h-16 flex items-center justify-between gap-3">
+          <!-- Brand -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center sf-btn-primary shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M2 17l10 6 10-6"/><path d="M2 13l10 6 10-6"/>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <h1 class="text-sm sm:text-base font-semibold tracking-tight">CentumTrack <span style="color: var(--accent);">10</span></h1>
+              <p class="text-[10px] font-medium uppercase tracking-widest hidden sm:block" style="color: var(--text-muted);">CBSE 2026–27</p>
+            </div>
+          </div>
+
+          <!-- Right Controls: Theme Toggle -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button id="theme-toggle" type="button" aria-label="Toggle Light/Dark Mode" class="sf-btn sf-btn-subtle w-9 h-9 rounded-xl flex items-center justify-center">
+              <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Tab Segmented Nav -->
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2.5 pt-0.5" role="tablist">
+          <button data-tab="dashboard" class="nav-tab sf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap">Dashboard</button>
+          <button data-tab="syllabus" class="nav-tab sf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap">Syllabus Tracker</button>
+          <button data-tab="timer" class="nav-tab sf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap">Focus Timer</button>
+          <button data-tab="flashcards" class="nav-tab sf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap">Flashcards</button>
+          <button data-tab="cbse" class="nav-tab sf-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5">
+            CBSE Hub &amp; News <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="tab-panel active space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Welcome + Countdown + Ticker -->
+          <div class="lg:col-span-2 sf-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest mb-1" style="color: var(--accent);" id="greeting-date">BOARD PREP 2026–27</p>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight" id="greeting-title">Ready to study?</h2>
+                <p class="text-sm mt-1.5" style="color: var(--text-secondary);">
+                  Class 10 Board Exams start <strong>Feb 16, 2027</strong>. Stay consistent.
+                </p>
+              </div>
+              <div class="rounded-2xl px-4 py-3 text-center shrink-0" style="background: var(--accent-soft); border: 1px solid var(--border-subtle);">
+                <div class="text-[10px] font-semibold uppercase tracking-widest" style="color: var(--accent);">Board Exam In</div>
+                <div class="text-2xl sm:text-3xl font-bold font-mono-num mt-0.5" id="countdown-days">--</div>
+                <div class="text-[10px]" style="color: var(--text-secondary);">Days to Feb 16</div>
+              </div>
+            </div>
+
+            <!-- Quick Stats Row -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-2xl p-3 text-center" style="background: var(--bg-surface-subtle);">
+                <div class="text-lg font-bold font-mono-num" id="stat-readiness" style="color: var(--accent);">0%</div>
+                <div class="text-[10px] font-medium" style="color: var(--text-muted);">Readiness</div>
+              </div>
+              <div class="rounded-2xl p-3 text-center" style="background: var(--bg-surface-subtle);">
+                <div class="text-lg font-bold font-mono-num" id="stat-streak">0</div>
+                <div class="text-[10px] font-medium" style="color: var(--text-muted);">Day Streak</div>
+              </div>
+              <div class="rounded-2xl p-3 text-center" style="background: var(--bg-surface-subtle);">
+                <div class="text-lg font-bold font-mono-num" id="stat-focus-mins">0m</div>
+                <div class="text-[10px] font-medium" style="color: var(--text-muted);">Focus Time</div>
+              </div>
+            </div>
+
+            <!-- Latest CBSE Circular Ticker -->
+            <div class="rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle);">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">CBSE News</span>
+                <p class="text-xs sm:text-sm font-medium truncate">10 Dec 2026 — Strict Compliance with Attendance Requirements (2026–27)</p>
+              </div>
+              <button data-goto="cbse" class="sf-btn text-xs font-semibold shrink-0 px-3 py-1 rounded-lg" style="color: var(--accent); background: var(--accent-soft);">View Hub →</button>
+            </div>
+          </div>
+
+          <!-- Quick Focus Mini-Timer -->
+          <div class="sf-card rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-4">
+            <div class="text-[11px] font-semibold uppercase tracking-widest" style="color: var(--text-muted);">Quick Focus</div>
+            <div class="text-4xl font-semibold font-mono-num" id="mini-timer-display">25:00</div>
+            <p class="text-xs" style="color: var(--text-secondary);" id="mini-timer-mode">Focus Session</p>
+            <div class="flex items-center gap-2 w-full">
+              <button id="mini-timer-toggle" class="sf-btn sf-btn-primary flex-1 py-2.5 rounded-xl text-xs font-semibold">Start</button>
+              <button data-goto="timer" class="sf-btn sf-btn-subtle px-3.5 py-2.5 rounded-xl text-xs font-medium">Open</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject Readiness Cards -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-semibold tracking-tight">Subject Readiness</h3>
+            <button data-goto="syllabus" class="sf-btn text-xs font-medium px-2.5 py-1 rounded-lg" style="color: var(--accent);">Full Syllabus →</button>
+          </div>
+          <div id="subject-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3"></div>
+        </div>
+
+        <!-- Daily Goals Checklist -->
+        <div class="sf-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-semibold">Today's Study Goals</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">Saved automatically in your browser.</p>
+            </div>
+            <span id="goals-badge" class="text-xs font-mono-num font-medium px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">0 / 0 done</span>
+          </div>
+          <form id="goal-form" class="flex gap-2.5 mb-4">
+            <input id="goal-input" type="text" maxlength="90" placeholder="e.g., Solve 10 Trigonometry PYQs..." class="flex-1 rounded-xl px-4 py-2.5 text-sm outline-none" style="background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); color: var(--text-primary);" />
+            <button type="submit" class="sf-btn sf-btn-primary px-5 py-2.5 rounded-xl text-sm font-medium shrink-0">Add</button>
+          </form>
+          <ul id="goals-list" class="space-y-2"></ul>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SYLLABUS TRACKER ==================== -->
+      <section id="tab-syllabus" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">Syllabus Tracker</h2>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">Tap a chapter's badge to cycle: <strong>Not Started → Revised → Mastered</strong>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="syllabus-reset-filter" class="sf-btn sf-btn-subtle px-3 py-2 rounded-xl text-xs font-medium">Reset Filter</button>
+            <div class="sf-card rounded-2xl px-4 py-2 flex items-center gap-2">
+              <span class="text-xs" style="color: var(--text-secondary);">Overall</span>
+              <span id="syllabus-mastery-pct" class="text-sm font-bold font-mono-num" style="color: var(--accent);">0%</span>
+            </div>
+          </div>
+        </div>
+        <div id="syllabus-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="syllabus-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </section>
+
+      <!-- ==================== TAB 3: FOCUS TIMER ==================== -->
+      <section id="tab-timer" class="tab-panel">
+        <div class="max-w-xl mx-auto sf-card rounded-3xl p-7 sm:p-10 text-center space-y-7">
+          <div class="inline-flex p-1 rounded-2xl gap-1" style="background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle);">
+            <button data-timer-mode="focus" class="timer-mode-btn sf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Focus (25m)</button>
+            <button data-timer-mode="short" class="timer-mode-btn sf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Short (5m)</button>
+            <button data-timer-mode="long" class="timer-mode-btn sf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium">Long (15m)</button>
+          </div>
+
+          <div class="relative w-64 h-64 mx-auto flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="var(--bg-surface-subtle)" stroke-width="10" />
+              <circle id="timer-progress-ring" cx="110" cy="110" r="96" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="603.1857" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.8s linear;" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-display" class="text-5xl font-semibold font-mono-num">25:00</span>
+              <span id="timer-label" class="text-xs font-medium uppercase tracking-widest mt-2" style="color: var(--text-muted);">Focus Session</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3">
+            <button id="timer-reset-btn" class="sf-btn sf-btn-subtle w-12 h-12 rounded-2xl flex items-center justify-center" aria-label="Reset">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <button id="timer-play-btn" class="sf-btn sf-btn-primary px-9 py-3.5 rounded-2xl text-sm font-semibold min-w-[140px]">Start</button>
+            <button id="chime-toggle" class="sf-btn sf-btn-subtle px-3.5 h-12 rounded-2xl text-xs font-medium">Chime: On</button>
+          </div>
+
+          <div class="pt-4 border-t flex items-center justify-between text-xs" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+            <span>Total Focus: <strong id="timer-total-mins" class="font-mono-num" style="color: var(--text-primary);">0 min</strong></span>
+            <span>Streak: <strong id="timer-streak" class="font-mono-num" style="color: var(--text-primary);">0 days</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: FLASHCARDS ==================== -->
+      <section id="tab-flashcards" class="tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">Flashcards</h2>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">High-yield Class 10 formulas, laws, and key dates. Click to flip.</p>
+          </div>
+          <div class="text-xs font-mono-num font-medium px-3.5 py-2 rounded-xl sf-card self-start">
+            Known: <span id="fc-known-count" style="color: var(--accent);">0</span> / <span id="fc-total-count">0</span>
+          </div>
+        </div>
+
+        <div id="fc-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flashcard-scene h-72 sm:h-80 w-full">
+            <div id="flashcard-inner" class="flashcard-inner">
+              <div class="flashcard-face sf-card">
+                <div class="flex items-center justify-between">
+                  <span id="fc-subj-front" class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">Subject</span>
+                  <span id="fc-index" class="text-xs font-mono-num" style="color: var(--text-muted);">1 / 1</span>
+                </div>
+                <p id="fc-front-text" class="text-xl sm:text-2xl font-semibold text-center"></p>
+                <div class="flex items-center justify-between text-xs" style="color: var(--text-muted);">
+                  <span>Click card to flip</span>
+                  <span id="fc-known-badge" class="hidden text-emerald-500 font-semibold">✓ Known</span>
+                </div>
+              </div>
+              <div class="flashcard-face flashcard-back sf-card" style="border-color: var(--accent);">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">Answer</span>
+                  <span id="fc-subj-back" class="text-xs" style="color: var(--text-muted);">Subject</span>
+                </div>
+                <div class="text-center">
+                  <p id="fc-back-text" class="text-lg sm:text-xl font-medium font-mono-num"></p>
+                  <p id="fc-tip-text" class="text-xs mt-2.5" style="color: var(--text-secondary);"></p>
+                </div>
+                <div class="text-center text-xs" style="color: var(--text-muted);">Click to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="fc-prev" class="sf-btn sf-btn-subtle px-4 py-2 rounded-xl text-xs font-medium">← Prev</button>
+              <button id="fc-next" class="sf-btn sf-btn-subtle px-4 py-2 rounded-xl text-xs font-medium">Next →</button>
+              <button id="fc-shuffle" class="sf-btn sf-btn-subtle px-3.5 py-2 rounded-xl text-xs font-medium">Shuffle</button>
+            </div>
+            <button id="fc-known-btn" class="sf-btn sf-btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Mark as Known</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: CBSE HUB & NEWS ==================== -->
+      <section id="tab-cbse" class="tab-panel space-y-6">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight">CBSE Hub &amp; News</h2>
+          <p class="text-sm mt-1" style="color: var(--text-secondary);">Direct official portal links, verified Dec/Nov 2026 circulars, and 2027 Date Sheet timeline.</p>
+        </div>
+
+        <!-- Portal Links -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <a href="https://www.cbse.gov.in/cbsenew/cbse.html" target="_blank" rel="noopener noreferrer" class="sf-card sf-card-interactive rounded-2xl p-4 flex flex-col gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md self-start" style="background: var(--accent-soft); color: var(--accent);">Main Site</span>
+            <div class="text-sm font-semibold">CBSE Official Portal</div>
+            <div class="text-xs" style="color: var(--text-muted);">cbse.gov.in ↗</div>
+          </a>
+          <a href="https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html" target="_blank" rel="noopener noreferrer" class="sf-card sf-card-interactive rounded-2xl p-4 flex flex-col gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md self-start" style="background: var(--accent-soft); color: var(--accent);">SQP 2026–27</span>
+            <div class="text-sm font-semibold">Sample Question Papers</div>
+            <div class="text-xs" style="color: var(--text-muted);">cbseacademic.nic.in ↗</div>
+          </a>
+          <a href="https://www.cbse.gov.in/cbsenew/examination_circular.html" target="_blank" rel="noopener noreferrer" class="sf-card sf-card-interactive rounded-2xl p-4 flex flex-col gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md self-start" style="background: var(--accent-soft); color: var(--accent);">Circulars</span>
+            <div class="text-sm font-semibold">Examination Circulars</div>
+            <div class="text-xs" style="color: var(--text-muted);">Official notices ↗</div>
+          </a>
+          <a href="https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf" target="_blank" rel="noopener noreferrer" class="sf-card sf-card-interactive rounded-2xl p-4 flex flex-col gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md self-start bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">PDF</span>
+            <div class="text-sm font-semibold">2027 Date Sheet</div>
+            <div class="text-xs" style="color: var(--text-muted);">Main Board Schedule ↗</div>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">Curated News &amp; Circulars</h3>
+              <div id="news-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            </div>
+            <div id="news-list" class="space-y-3"></div>
+          </div>
+
+          <div class="sf-card rounded-3xl p-5 space-y-4 self-start">
+            <div>
+              <h3 class="text-sm font-semibold">2027 Date Sheet Timeline</h3>
+              <p class="text-xs" style="color: var(--text-muted);">10:30 AM IST · Core subjects</p>
+            </div>
+            <input id="datesheet-search" type="text" placeholder="Search subject..." class="w-full rounded-xl px-3.5 py-2 text-xs outline-none" style="background: var(--bg-surface-subtle); border: 1px solid var(--border-subtle); color: var(--text-primary);" />
+            <div id="datesheet-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  
+  <!-- App Logic (Zero-Auth Local Persistence) -->
+  <script>
+    const STORAGE_KEY = 'studyflow10_state_v2';
+
+    function safeGet(key, fallback = null) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('Storage unavailable:', e);
+      }
+    }
+
+    const SUBJECTS = ['Maths Standard', 'Science', 'Social Science', 'English', 'Tamil', 'AI (417)'];
+
+    const DEFAULT_CHAPTERS = [
+      // Maths Standard (All 14 Chapters)
+      { id: 'm1', subject: 'Maths Standard', title: '1. Real Numbers', status: 'not_started' },
+      { id: 'm2', subject: 'Maths Standard', title: '2. Polynomials', status: 'not_started' },
+      { id: 'm3', subject: 'Maths Standard', title: '3. Pair of Linear Equations in Two Variables', status: 'not_started' },
+      { id: 'm4', subject: 'Maths Standard', title: '4. Quadratic Equations', status: 'not_started' },
+      { id: 'm5', subject: 'Maths Standard', title: '5. Arithmetic Progressions', status: 'not_started' },
+      { id: 'm6', subject: 'Maths Standard', title: '6. Triangles', status: 'not_started' },
+      { id: 'm7', subject: 'Maths Standard', title: '7. Coordinate Geometry', status: 'not_started' },
+      { id: 'm8', subject: 'Maths Standard', title: '8. Introduction to Trigonometry', status: 'not_started' },
+      { id: 'm9', subject: 'Maths Standard', title: '9. Some Applications of Trigonometry', status: 'not_started' },
+      { id: 'm10', subject: 'Maths Standard', title: '10. Circles', status: 'not_started' },
+      { id: 'm11', subject: 'Maths Standard', title: '11. Areas Related to Circles', status: 'not_started' },
+      { id: 'm12', subject: 'Maths Standard', title: '12. Surface Areas and Volumes', status: 'not_started' },
+      { id: 'm13', subject: 'Maths Standard', title: '13. Statistics', status: 'not_started' },
+      { id: 'm14', subject: 'Maths Standard', title: '14. Probability', status: 'not_started' },
+
+      // Science (All 13 Chapters)
+      { id: 's1', subject: 'Science', title: '1. Chemical Reactions & Equations', status: 'not_started' },
+      { id: 's2', subject: 'Science', title: '2. Acids, Bases and Salts', status: 'not_started' },
+      { id: 's3', subject: 'Science', title: '3. Metals and Non-metals', status: 'not_started' },
+      { id: 's4', subject: 'Science', title: '4. Carbon and its Compounds', status: 'not_started' },
+      { id: 's5', subject: 'Science', title: '5. Life Processes', status: 'not_started' },
+      { id: 's6', subject: 'Science', title: '6. Control and Coordination', status: 'not_started' },
+      { id: 's7', subject: 'Science', title: '7. How do Organisms Reproduce?', status: 'not_started' },
+      { id: 's8', subject: 'Science', title: '8. Heredity', status: 'not_started' },
+      { id: 's9', subject: 'Science', title: '9. Light — Reflection & Refraction', status: 'not_started' },
+      { id: 's10', subject: 'Science', title: '10. The Human Eye & Colourful World', status: 'not_started' },
+      { id: 's11', subject: 'Science', title: '11. Electricity', status: 'not_started' },
+      { id: 's12', subject: 'Science', title: '12. Magnetic Effects of Electric Current', status: 'not_started' },
+      { id: 's13', subject: 'Science', title: '13. Our Environment', status: 'not_started' },
+
+      // Social Science (History, Geography, Civics, Economics)
+      { id: 'ss1', subject: 'Social Science', title: 'His: The Rise of Nationalism in Europe', status: 'not_started' },
+      { id: 'ss2', subject: 'Social Science', title: 'His: Nationalism in India', status: 'not_started' },
+      { id: 'ss3', subject: 'Social Science', title: 'His: The Making of a Global World', status: 'not_started' },
+      { id: 'ss4', subject: 'Social Science', title: 'His: Print Culture & Modern World', status: 'not_started' },
+      { id: 'ss5', subject: 'Social Science', title: 'Geo: Resources and Development', status: 'not_started' },
+      { id: 'ss6', subject: 'Social Science', title: 'Geo: Forest and Wildlife Resources', status: 'not_started' },
+      { id: 'ss7', subject: 'Social Science', title: 'Geo: Water Resources', status: 'not_started' },
+      { id: 'ss8', subject: 'Social Science', title: 'Geo: Agriculture', status: 'not_started' },
+      { id: 'ss9', subject: 'Social Science', title: 'Geo: Minerals and Energy Resources', status: 'not_started' },
+      { id: 'ss10', subject: 'Social Science', title: 'Geo: Manufacturing Industries', status: 'not_started' },
+      { id: 'ss11', subject: 'Social Science', title: 'Civ: Power Sharing', status: 'not_started' },
+      { id: 'ss12', subject: 'Social Science', title: 'Civ: Federalism', status: 'not_started' },
+      { id: 'ss13', subject: 'Social Science', title: 'Civ: Gender, Religion and Caste', status: 'not_started' },
+      { id: 'ss14', subject: 'Social Science', title: 'Civ: Political Parties', status: 'not_started' },
+      { id: 'ss15', subject: 'Social Science', title: 'Civ: Outcomes of Democracy', status: 'not_started' },
+      { id: 'ss16', subject: 'Social Science', title: 'Eco: Development', status: 'not_started' },
+      { id: 'ss17', subject: 'Social Science', title: 'Eco: Sectors of the Indian Economy', status: 'not_started' },
+      { id: 'ss18', subject: 'Social Science', title: 'Eco: Money and Credit', status: 'not_started' },
+      { id: 'ss19', subject: 'Social Science', title: 'Eco: Globalisation & Indian Economy', status: 'not_started' },
+
+      // English (First Flight & Footprints Without Feet)
+      { id: 'e1', subject: 'English', title: 'FF: A Letter to God', status: 'not_started' },
+      { id: 'e2', subject: 'English', title: 'FF: Nelson Mandela — Long Walk to Freedom', status: 'not_started' },
+      { id: 'e3', subject: 'English', title: 'FF: Two Stories about Flying', status: 'not_started' },
+      { id: 'e4', subject: 'English', title: 'FF: From the Diary of Anne Frank', status: 'not_started' },
+      { id: 'e5', subject: 'English', title: 'FF: Glimpses of India', status: 'not_started' },
+      { id: 'e6', subject: 'English', title: 'FF: Mijbil the Otter', status: 'not_started' },
+      { id: 'e7', subject: 'English', title: 'FF: Madam Rides the Bus', status: 'not_started' },
+      { id: 'e8', subject: 'English', title: 'FF: The Sermon at Benares', status: 'not_started' },
+      { id: 'e9', subject: 'English', title: 'FF: The Proposal', status: 'not_started' },
+      { id: 'e10', subject: 'English', title: 'Poetry: Dust of Snow / Fire and Ice / Tiger in the Zoo', status: 'not_started' },
+      { id: 'e11', subject: 'English', title: 'Poetry: How to Tell Wild Animals / The Ball Poem', status: 'not_started' },
+      { id: 'e12', subject: 'English', title: 'Poetry: Amanda! / The Trees / Fog', status: 'not_started' },
+      { id: 'e13', subject: 'English', title: 'Poetry: Custard the Dragon / For Anne Gregory', status: 'not_started' },
+      { id: 'e14', subject: 'English', title: 'FWF: A Triumph of Surgery & The Thief’s Story', status: 'not_started' },
+      { id: 'e15', subject: 'English', title: 'FWF: Midnight Visitor & Question of Trust', status: 'not_started' },
+      { id: 'e16', subject: 'English', title: 'FWF: Footprints Without Feet & Making of a Scientist', status: 'not_started' },
+      { id: 'e17', subject: 'English', title: 'FWF: The Necklace, Bholi & Book That Saved the Earth', status: 'not_started' },
+
+      // Tamil
+      { id: 't1', subject: 'Tamil', title: 'இயல் 1: அமுதஊற்று', status: 'not_started' },
+      { id: 't2', subject: 'Tamil', title: 'இயல் 2: உயிரின் ஓசை', status: 'not_started' },
+      { id: 't3', subject: 'Tamil', title: 'இயல் 3: கூட்டாஞ்சோறு', status: 'not_started' },
+      { id: 't4', subject: 'Tamil', title: 'இயல் 4: நான்காம் தமிழ்', status: 'not_started' },
+      { id: 't5', subject: 'Tamil', title: 'இயல் 5: மணற்கேணி', status: 'not_started' },
+      { id: 't6', subject: 'Tamil', title: 'இயல் 6: நிலா முற்றம்', status: 'not_started' },
+      { id: 't7', subject: 'Tamil', title: 'இயல் 7: விதைநெல்', status: 'not_started' },
+      { id: 't8', subject: 'Tamil', title: 'திருக்குறள் & இலக்கணம் (இலக்கணப் பயிற்சி)', status: 'not_started' },
+
+      // AI (417)
+      { id: 'a1', subject: 'AI (417)', title: 'Part A: Communication & Self-Management Skills', status: 'not_started' },
+      { id: 'a2', subject: 'AI (417)', title: 'Part A: ICT, Entrepreneurial & Green Skills', status: 'not_started' },
+      { id: 'a3', subject: 'AI (417)', title: 'Part B: Revisiting AI Project Cycle & Ethical Frameworks', status: 'not_started' },
+      { id: 'a4', subject: 'AI (417)', title: 'Part B: Advanced Concepts of Modeling in AI', status: 'not_started' },
+      { id: 'a5', subject: 'AI (417)', title: 'Part B: Evaluating Models', status: 'not_started' },
+      { id: 'a6', subject: 'AI (417)', title: 'Part B: Statistical Data & Computer Vision', status: 'not_started' },
+      { id: 'a7', subject: 'AI (417)', title: 'Part B: Natural Language Processing (NLP)', status: 'not_started' }
+    ];
+
+    const FLASHCARDS = [
+      { id: 'f1', subject: 'Maths', front: 'Quadratic Formula', back: 'x = (-b ± √(b² - 4ac)) / 2a', tip: 'D = b² - 4ac determines the nature of roots.' },
+      { id: 'f2', subject: 'Maths', front: 'nth Term of an AP', back: 'aₙ = a + (n - 1)d', tip: 'a = first term, d = common difference.' },
+      { id: 'f3', subject: 'Maths', front: 'Pythagorean Identity', back: 'sin²θ + cos²θ = 1', tip: 'Also: 1 + tan²θ = sec²θ.' },
+      { id: 'f4', subject: 'Science', front: "Ohm's Law", back: 'V = I × R', tip: 'At constant temperature.' },
+      { id: 'f5', subject: 'Science', front: 'Mirror Formula', back: '1/f = 1/v + 1/u', tip: 'Follow New Cartesian Sign Convention.' },
+      { id: 'f6', subject: 'Science', front: 'Lens Power Formula', back: 'P = 1 / f (in metres)', tip: 'SI unit is Dioptre (D).' },
+      { id: 'f7', subject: 'Social Science', front: 'Non-Cooperation Movement', back: 'Launched in 1920–21', tip: 'Called off after Chauri Chaura (Feb 1922).' },
+      { id: 'f8', subject: 'Social Science', front: 'Civil Disobedience (Dandi March)', back: 'March 12, 1930', tip: 'Sabarmati Ashram to Dandi (240 miles).' }
+    ];
+
+    const CBSE_NEWS = [
+      { date: '10 Dec 2026', cat: 'Circulars', title: 'Strict Compliance with Attendance Requirements (2026–27)', desc: 'Mandatory attendance rules reiterated under Examination Bye-Laws for Class X Boards 2027.' },
+      { date: '07 Dec 2026', cat: 'Exams', title: 'SOP for Practical Exams & Internal Assessment 2027', desc: 'Regular schools conduct practicals and internal assessments between Jan 1 and Feb 13, 2027.' },
+      { date: '06 Nov 2026', cat: 'Exams', title: 'Class X Board Date Sheet 2027 Released', desc: 'Board exams run from Feb 16 to Mar 9, 2027 at 10:30 AM IST.' },
+      { date: '06 Nov 2026', cat: 'Syllabus', title: 'Subject-wise Marks Bifurcation 2026–27', desc: 'Official theory, practical, and internal assessment weightage published.' },
+      { date: '21 Sep 2026', cat: 'Syllabus', title: 'Sample Question Papers (2026–27) Live', desc: 'No major changes in question paper design compared to the previous academic year.' }
+    ];
+
+    const DATESHEET = [
+      { subject: 'Maths Standard', date: '2027-02-17', display: '17 Feb 2027' },
+      { subject: 'Science', date: '2027-02-22', display: '22 Feb 2027' },
+      { subject: 'AI (417)', date: '2027-02-24', display: '24 Feb 2027' },
+      { subject: 'English', date: '2027-02-26', display: '26 Feb 2027' },
+      { subject: 'Tamil', date: '2027-03-04', display: '04 Mar 2027' },
+      { subject: 'Social Science', date: '2027-03-08', display: '08 Mar 2027' }
+    ];
+
+    // ---------------- STATE ----------------
+    let state = loadState();
+
+    let activeSyllabusFilter = 'All';
+    let activeNewsFilter = 'All';
+    let activeFcFilter = 'All';
+    let fcDeck = [...FLASHCARDS];
+    let fcIdx = 0;
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function createDefaultState() {
+      return {
+        theme: 'light',
+        chapters: structuredClone(DEFAULT_CHAPTERS),
+        goals: [
+          { id: 'g1', text: 'Revise Quadratic Equations formulas', done: false },
+          { id: 'g2', text: "Practice 5 Ohm's Law numericals", done: false }
+        ],
+        knownFlashcards: [],
+        streak: 1,
+        lastStudyDate: todayKey(),
+        totalFocusMinutes: 0
+      };
+    }
+
+    // ---------------- PERSISTENCE ----------------
+    function loadState() {
+      const saved = safeGet(STORAGE_KEY, null);
+      if (saved && typeof saved === 'object') {
+        return { ...createDefaultState(), ...saved };
+      }
+      return createDefaultState();
+    }
+
+    function persistState() {
+      safeSet(STORAGE_KEY, state);
+    }
+
+    function createDefaultState() {
+      return {
+        theme: 'light',
+        chapters: structuredClone(DEFAULT_CHAPTERS),
+        goals: [
+          { id: 'g1', text: 'Revise Quadratic Equations formulas', done: false },
+          { id: 'g2', text: "Practice 5 Ohm's Law numericals", done: false }
+        ],
+        knownFlashcards: [],
+        streak: 1,
+        lastStudyDate: todayKey(),
+        totalFocusMinutes: 0
+      };
+    }
+
+    // ---------------- PERSISTENCE ----------------
+    function loadUserData(email) {
+      if (!email || isGuest) return createDefaultState();
+      const users = getUsers();
+      const record = users[email.toLowerCase()];
+      if (record && record.data) {
+        return { ...createDefaultState(), ...record.data };
+      }
+      return createDefaultState();
+    }
+
+    function persistState() {
+      if (currentUser && !isGuest && currentUser.email) {
+        const users = getUsers();
+        const key = currentUser.email.toLowerCase();
+        if (users[key]) {
+          users[key].data = state;
+          saveUsers(users);
+        }
+      }
+    }
+
+    // ---------------- TOAST & CONFETTI ----------------
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'sf-toast sf-card rounded-2xl px-4 py-2.5 text-xs font-medium flex items-center gap-2 pointer-events-auto';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2400);
+    }
+
+    function spawnConfetti(x, y) {
+      const colors = ['#2563EB', '#10B981', '#F59E0B', '#EC4899'];
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'confetti-dot';
+        const angle = (Math.PI * 2 * i) / 14;
+        const dist = 36 + Math.random() * 44;
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 750);
+      }
+    }
+
+    // ---------------- THEME ----------------
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(state.theme);
+      persistState();
+    });
+
+    // ---------------- TABS ----------------
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.style.background = active ? 'var(--accent-soft)' : 'transparent';
+        btn.style.color = active ? 'var(--accent)' : 'var(--text-secondary)';
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === `tab-${tab}`);
+      });
+    }
+    document.querySelectorAll('.nav-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+    switchTab('dashboard');
+
+    // ---------------- DASHBOARD & STATS ----------------
+    function daysUntil(dateStr) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.ceil((target - today) / 86400000);
+    }
+
+    function calcReadiness() {
+      if (!state.chapters.length) return 0;
+      let score = 0;
+      state.chapters.forEach((c) => {
+        if (c.status === 'mastered') score += 1;
+        else if (c.status === 'revised') score += 0.5;
+      });
+      return Math.round((score / state.chapters.length) * 100);
+    }
+
+    function renderStats() {
+      const pct = calcReadiness();
+      document.getElementById('stat-readiness').textContent = `${pct}%`;
+      document.getElementById('syllabus-mastery-pct').textContent = `${pct}%`;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-focus-mins').textContent = `${state.totalFocusMinutes}m`;
+      document.getElementById('timer-total-mins').textContent = `${state.totalFocusMinutes} min`;
+      document.getElementById('timer-streak').textContent = `${state.streak} days`;
+      const d = daysUntil('2027-02-16');
+      document.getElementById('countdown-days').textContent = d > 0 ? d : 'LIVE';
+      document.getElementById('greeting-date').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase();
+    }
+
+    function renderSubjectSummary() {
+      const grid = document.getElementById('subject-summary-grid');
+      grid.innerHTML = '';
+      SUBJECTS.forEach((subj) => {
+        const list = state.chapters.filter((c) => c.subject === subj);
+        const done = list.filter((c) => c.status === 'mastered').length;
+        const rev = list.filter((c) => c.status === 'revised').length;
+        const pct = list.length ? Math.round(((done + rev * 0.5) / list.length) * 100) : 0;
+        const card = document.createElement('button');
+        card.className = 'sf-card sf-card-interactive sf-btn rounded-2xl p-3 text-left flex flex-col gap-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full gap-1">
+            <span class="text-[11px] font-semibold truncate">${subj}</span>
+            <span class="text-[11px] font-mono-num font-bold" style="color: var(--accent);">${pct}%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-surface-subtle);">
+            <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background: var(--accent);"></div>
+          </div>`;
+        card.addEventListener('click', () => {
+          activeSyllabusFilter = subj;
+          renderSyllabusFilters();
+          renderSyllabusGrid();
+          switchTab('syllabus');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------------- GOALS ----------------
+    function renderGoals() {
+      const list = document.getElementById('goals-list');
+      list.innerHTML = '';
+      const doneCount = state.goals.filter((g) => g.done).length;
+      document.getElementById('goals-badge').textContent = `${doneCount} / ${state.goals.length} done`;
+      if (!state.goals.length) {
+        list.innerHTML = `<li class="text-xs text-center py-5" style="color: var(--text-muted);">No goals yet. Add one above!</li>`;
+        return;
+      }
+      state.goals.forEach((g) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5';
+        li.style.background = 'var(--bg-surface-subtle)';
+        li.innerHTML = `
+          <button type="button" class="flex items-center gap-3 flex-1 text-left cursor-pointer">
+            <span class="w-5 h-5 rounded-lg flex items-center justify-center border shrink-0" style="${g.done ? 'background:#10B981;border-color:#10B981;color:#fff;' : 'background:var(--bg-surface);border-color:var(--border-strong);'}">
+              ${g.done ? '✓' : ''}
+            </span>
+            <span class="text-sm ${g.done ? 'line-through opacity-50' : ''}">${g.text}</span>
+          </button>
+          <button type="button" class="del-btn text-xs opacity-60 hover:opacity-100 px-2 py-1">✕</button>`;
+        li.querySelector('button').addEventListener('click', (e) => {
+          g.done = !g.done;
+          if (g.done) {
+            const r = e.currentTarget.getBoundingClientRect();
+            spawnConfetti(r.left + 12, r.top + 12);
+          }
+          persistState();
+          renderGoals();
+        });
+        li.querySelector('.del-btn').addEventListener('click', () => {
+          state.goals = state.goals.filter((item) => item.id !== g.id);
+          persistState();
+          renderGoals();
+        });
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById('goal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('goal-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.goals.unshift({ id: 'g_' + Date.now(), text, done: false });
+      input.value = '';
+      persistState();
+      renderGoals();
+    });
+
+    // ---------------- SYLLABUS ----------------
+    const STATUS_MAP = {
+      not_started: { label: 'Not Started', bg: 'var(--bg-surface-subtle)', color: 'var(--text-secondary)', next: 'revised' },
+      revised:     { label: 'Revised',     bg: 'rgba(245, 158, 11, 0.14)', color: '#D97706', next: 'mastered' },
+      mastered:    { label: 'Mastered',    bg: 'rgba(16, 185, 129, 0.14)', color: '#059669', next: 'not_started' }
+    };
+
+    function renderSyllabusFilters() {
+      const el = document.getElementById('syllabus-filters');
+      el.innerHTML = '';
+      ['All', ...SUBJECTS].forEach((s) => {
+        const btn = document.createElement('button');
+        btn.className = `sf-btn px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap ${activeSyllabusFilter === s ? 'sf-btn-primary' : 'sf-btn-subtle'}`;
+        btn.textContent = s;
+        btn.addEventListener('click', () => { activeSyllabusFilter = s; renderSyllabusFilters(); renderSyllabusGrid(); });
+        el.appendChild(btn);
+      });
+    }
+
+    function renderSyllabusGrid() {
+      const grid = document.getElementById('syllabus-grid');
+      grid.innerHTML = '';
+      const items = activeSyllabusFilter === 'All' ? state.chapters : state.chapters.filter((c) => c.subject === activeSyllabusFilter);
+      items.forEach((ch) => {
+        const meta = STATUS_MAP[ch.status] || STATUS_MAP.not_started;
+        const card = document.createElement('div');
+        card.className = 'sf-card sf-card-interactive rounded-2xl p-4 flex items-center justify-between gap-3';
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">${ch.subject}</div>
+            <div class="text-sm font-medium truncate mt-0.5">${ch.title}</div>
+          </div>
+          <button class="sf-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold shrink-0" style="background:${meta.bg}; color:${meta.color};">${meta.label}</button>`;
+        card.querySelector('button').addEventListener('click', (e) => {
+          ch.status = meta.next;
+          if (ch.status === 'mastered') {
+            const r = e.currentTarget.getBoundingClientRect();
+            spawnConfetti(r.left + r.width / 2, r.top);
+            showToast(`Chapter mastered: ${ch.title}`);
+          }
+          persistState();
+          renderSyllabusGrid();
+          renderSubjectSummary();
+          renderStats();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('syllabus-reset-filter').addEventListener('click', () => {
+      activeSyllabusFilter = 'All';
+      renderSyllabusFilters();
+      renderSyllabusGrid();
+    });
+
+    // ---------------- TIMER ----------------
+    const MODES = { focus: { label: 'Focus Session', sec: 1500 }, short: { label: 'Short Break', sec: 300 }, long: { label: 'Long Break', sec: 900 } };
+    const CIRC = 2 * Math.PI * 96;
+    let tMode = 'focus', tTotal = 1500, tRem = 1500, tRun = false, tInt = null, chimeOn = true;
+
+    function playChime() {
+      if (!chimeOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = 528;
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.start(); osc.stop(ctx.currentTime + 0.8);
+      } catch {}
+    }
+
+    function fmt(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
+
+    function renderTimer() {
+      const f = fmt(tRem);
+      document.getElementById('timer-display').textContent = f;
+      document.getElementById('mini-timer-display').textContent = f;
+      document.getElementById('timer-label').textContent = MODES[tMode].label;
+      document.getElementById('mini-timer-mode').textContent = MODES[tMode].label;
+      document.getElementById('timer-progress-ring').style.strokeDashoffset = CIRC * (1 - tRem / tTotal);
+      const txt = tRun ? 'Pause' : 'Start';
+      document.getElementById('timer-play-btn').textContent = txt;
+      document.getElementById('mini-timer-toggle').textContent = txt;
+      document.querySelectorAll('.timer-mode-btn').forEach((b) => {
+        b.style.background = b.dataset.timerMode === tMode ? 'var(--bg-surface)' : 'transparent';
+      });
+    }
+
+    function toggleTimer() {
+      if (tRun) {
+        clearInterval(tInt); tRun = false;
+      } else {
+        if (tRem <= 0) tRem = tTotal;
+        tRun = true;
+        tInt = setInterval(() => {
+          tRem--;
+          if (tRem <= 0) {
+            clearInterval(tInt); tRun = false; playChime();
+            if (tMode === 'focus') {
+              state.totalFocusMinutes += 25;
+              const t = todayKey();
+              if (state.lastStudyDate !== t) { state.streak += 1; state.lastStudyDate = t; }
+              persistState();
+              renderStats();
+              showToast('Focus session saved (+25m)!');
+            }
+          }
+          renderTimer();
+        }, 1000);
+      }
+      renderTimer();
+    }
+
+    document.getElementById('timer-play-btn').addEventListener('click', toggleTimer);
+    document.getElementById('mini-timer-toggle').addEventListener('click', toggleTimer);
+    document.getElementById('timer-reset-btn').addEventListener('click', () => { clearInterval(tInt); tRun = false; tRem = tTotal; renderTimer(); });
+    document.getElementById('chime-toggle').addEventListener('click', (e) => {
+      chimeOn = !chimeOn;
+      e.currentTarget.textContent = `Chime: ${chimeOn ? 'On' : 'Off'}`;
+    });
+    document.querySelectorAll('.timer-mode-btn').forEach((b) => b.addEventListener('click', () => {
+      clearInterval(tInt); tRun = false; tMode = b.dataset.timerMode; tTotal = tRem = MODES[tMode].sec; renderTimer();
+    }));
+
+    // ---------------- FLASHCARDS ----------------
+    function renderFcFilters() {
+      const el = document.getElementById('fc-filters');
+      el.innerHTML = '';
+      ['All', 'Maths', 'Science', 'Social Science'].forEach((s) => {
+        const btn = document.createElement('button');
+        btn.className = `sf-btn px-3.5 py-1.5 rounded-xl text-xs font-medium ${activeFcFilter === s ? 'sf-btn-primary' : 'sf-btn-subtle'}`;
+        btn.textContent = s;
+        btn.addEventListener('click', () => {
+          activeFcFilter = s;
+          fcDeck = s === 'All' ? [...FLASHCARDS] : FLASHCARDS.filter((f) => f.subject === s);
+          fcIdx = 0;
+          document.getElementById('flashcard-inner').classList.remove('is-flipped');
+          renderFcFilters(); renderFc();
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function renderFc() {
+      const c = fcDeck[fcIdx];
+      if (!c) return;
+      const known = state.knownFlashcards.includes(c.id);
+      document.getElementById('fc-subj-front').textContent = c.subject;
+      document.getElementById('fc-subj-back').textContent = c.subject;
+      document.getElementById('fc-index').textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById('fc-front-text').textContent = c.front;
+      document.getElementById('fc-back-text').textContent = c.back;
+      document.getElementById('fc-tip-text').textContent = c.tip;
+      document.getElementById('fc-known-badge').classList.toggle('hidden', !known);
+      document.getElementById('fc-known-btn').textContent = known ? 'Known ✓' : 'Mark as Known';
+      document.getElementById('fc-known-count').textContent = state.knownFlashcards.length;
+      document.getElementById('fc-total-count').textContent = FLASHCARDS.length;
+    }
+
+    document.getElementById('flashcard-inner').addEventListener('click', (e) => e.currentTarget.classList.toggle('is-flipped'));
+    document.getElementById('fc-prev').addEventListener('click', () => { document.getElementById('flashcard-inner').classList.remove('is-flipped'); fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; setTimeout(renderFc, 100); });
+    document.getElementById('fc-next').addEventListener('click', () => { document.getElementById('flashcard-inner').classList.remove('is-flipped'); fcIdx = (fcIdx + 1) % fcDeck.length; setTimeout(renderFc, 100); });
+    document.getElementById('fc-shuffle').addEventListener('click', () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; renderFc(); });
+    document.getElementById('fc-known-btn').addEventListener('click', () => {
+      const c = fcDeck[fcIdx];
+      const i = state.knownFlashcards.indexOf(c.id);
+      if (i === -1) state.knownFlashcards.push(c.id); else state.knownFlashcards.splice(i, 1);
+      persistState(); renderFc();
+    });
+
+    // ---------------- CBSE HUB ----------------
+    function renderNewsFilters() {
+      const el = document.getElementById('news-filters');
+      el.innerHTML = '';
+      ['All', 'Exams', 'Syllabus', 'Circulars'].forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.className = `sf-btn px-3 py-1 rounded-xl text-[11px] font-medium ${activeNewsFilter === cat ? 'sf-btn-primary' : 'sf-btn-subtle'}`;
+        btn.textContent = cat;
+        btn.addEventListener('click', () => { activeNewsFilter = cat; renderNewsFilters(); renderNews(); });
+        el.appendChild(btn);
+      });
+    }
+
+    function renderNews() {
+      const list = document.getElementById('news-list');
+      list.innerHTML = '';
+      const items = activeNewsFilter === 'All' ? CBSE_NEWS : CBSE_NEWS.filter((n) => n.cat === activeNewsFilter);
+      items.forEach((n) => {
+        const el = document.createElement('div');
+        el.className = 'sf-card rounded-2xl p-4 space-y-1.5';
+        el.innerHTML = `
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-semibold uppercase px-2 py-0.5 rounded-md" style="background:var(--accent-soft); color:var(--accent);">${n.cat}</span>
+            <span class="font-mono-num" style="color:var(--text-muted);">${n.date}</span>
+          </div>
+          <h4 class="text-sm font-semibold">${n.title}</h4>
+          <p class="text-xs" style="color:var(--text-secondary);">${n.desc}</p>`;
+        list.appendChild(el);
+      });
+    }
+
+    function renderDatesheet(q = '') {
+      const el = document.getElementById('datesheet-list');
+      el.innerHTML = '';
+      DATESHEET.filter((d) => d.subject.toLowerCase().includes(q.toLowerCase())).forEach((exam) => {
+        const days = daysUntil(exam.date);
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between rounded-xl px-3 py-2';
+        row.style.background = 'var(--bg-surface-subtle)';
+        row.innerHTML = `
+          <div>
+            <div class="text-xs font-semibold">${exam.subject}</div>
+            <div class="text-[10px] font-mono-num" style="color:var(--text-muted);">${exam.display}</div>
+          </div>
+          <span class="text-[10px] font-mono-num font-semibold px-2 py-0.5 rounded-lg" style="background:var(--accent-soft); color:var(--accent);">${days > 0 ? days + 'd left' : 'Done'}</span>`;
+        el.appendChild(row);
+      });
+    }
+    document.getElementById('datesheet-search').addEventListener('input', (e) => renderDatesheet(e.target.value));
+
+    function renderAll() {
+      applyTheme(state.theme);
+      renderStats();
+      renderSubjectSummary();
+      renderGoals();
+      renderSyllabusFilters();
+      renderSyllabusGrid();
+      renderTimer();
+      renderFcFilters();
+      renderFc();
+      renderNewsFilters();
+      renderNews();
+      renderDatesheet();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
